@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pagamento confirmado - Quintal Gym">
+    <title>Pagamento Confirmado! 🎉</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1c3127 0%, #243d34 100%);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(32, 121, 82, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(32, 121, 82, 0.1) 0%, transparent 50%);
+            animation: floatingOrbs 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes floatingOrbs {
+            0% {
+                transform: translate(0, 0);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translate(30px, -30px);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(-20px, 40px);
+                opacity: 0.3;
+            }
+            75% {
+                transform: translate(40px, 20px);
+                opacity: 0.4;
+            }
+            100% {
+                transform: translate(0, 0);
+                opacity: 0.3;
+            }
+        }
+
+        .confirmation-container {
+            background: #2d4a3f;
+            border-radius: 1.5rem;
+            padding: 3rem;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+            border: 2px solid #3a5d50;
+            margin: 2rem 0;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #207952 0%, #2a9d6f 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 3rem;
+            animation: bounce 0.6s ease;
+        }
+
+        @keyframes bounce {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .confirmation-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #a8d5ba;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .confirmation-subtitle {
+            color: #b8c5bd;
+            font-size: 1.0625rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-section {
+            background: rgba(32, 121, 82, 0.15);
+            border: 2px solid #207952;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 700;
+            color: #a8d5ba;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #3a5d50;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            background: #1c3127;
+            color: #ffffff;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #207952;
+            box-shadow: 0 0 0 3px rgba(32, 121, 82, 0.2);
+        }
+
+        .form-input::placeholder {
+            color: #777;
+        }
+
+        .plan-details {
+            background: rgba(32, 121, 82, 0.1);
+            border-left: 4px solid #207952;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(32, 121, 82, 0.2);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #b8c5bd;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .detail-value {
+            color: #a8d5ba;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .detail-value.plan-name {
+            background: linear-gradient(135deg, #207952 0%, #2a9d6f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .message-section {
+            background: rgba(32, 121, 82, 0.15);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border: 1px solid #3a5d50;
+        }
+
+        .message-title {
+            font-weight: 700;
+            color: #a8d5ba;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .message-preview {
+            background: #1c3127;
+            border: 2px solid #3a5d50;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            font-size: 0.9rem;
+            color: #a8d5ba;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            min-height: 150px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .whatsapp-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, #25d366 0%, #1ba353 100%);
+            color: white;
+            padding: 1.2rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.0625rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            margin-top: 2rem;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .whatsapp-button:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .whatsapp-button svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #207952;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #2a9d6f;
+        }
+
+        .name-status {
+            font-size: 0.85rem;
+            color: #b8c5bd;
+            margin-top: 0.5rem;
+        }
+
+        .name-status.complete {
+            color: #22c55e;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe082 100%);
+            border-left: 4px solid #ffc107;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        .info-box strong {
+            color: #1a1a1a;
+        }
+
+        @media (max-width: 600px) {
+            .confirmation-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .confirmation-title {
+                font-size: 1.5rem;
+            }
+
+            .form-section {
+                padding: 1.5rem;
+            }
+
+            .whatsapp-button {
+                padding: 1rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="confirmation-container">
+        <div class="success-icon">✅</div>
+        
+        <h1 class="confirmation-title">Pagamento Confirmado!</h1>
+        <p class="confirmation-subtitle">Seu plano foi ativado com sucesso! 🎉</p>
+
+        <div class="info-box">
+            <strong>⚠️ Importante:</strong> Complete seus dados abaixo para que o personal saiba exatamente quem você é!
+        </div>
+
+        <div class="form-section">
+            <div class="form-group">
+                <label class="form-label">📋 Qual plano você contratou?</label>
+                <select id="planSelect" class="form-input" onchange="selectPlan()">
+                    <option value="">Selecione seu plano...</option>
+                    <option value="treino-bimestral">🏋️ Apenas Treino - Bimestral (R$ 210,00)</option>
+                    <option value="treino-quadrimestral">🏋️ Apenas Treino - Quadrimestral (R$ 370,00)</option>
+                    <option value="dieta-bimestral">🏋️ Treino + Dieta - Bimestral (R$ 310,00)</option>
+                    <option value="dieta-quadrimestral">🏋️ Treino + Dieta - Quadrimestral (R$ 550,00)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-group">
+                <label class="form-label">Qual é seu nome completo? 👤</label>
+                <input 
+                    type="text" 
+                    id="clientName" 
+                    class="form-input" 
+                    placeholder="Exemplo: João Silva"
+                    maxlength="100"
+                    oninput="updateMessage()"
+                />
+                <div class="name-status" id="nameStatus">Preencha seu nome para continuar...</div>
+            </div>
+        </div>
+
+        <div class="plan-details">
+            <div class="detail-row">
+                <span class="detail-label">Plano</span>
+                <span class="detail-value plan-name" id="planName">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Período</span>
+                <span class="detail-value" id="planPeriod">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Valor</span>
+                <span class="detail-value" id="planValue">-</span>
+            </div>
+        </div>
+
+        <div class="message-section">
+            <div class="message-title">📱 Mensagem que será enviada para o personal:</div>
+            <div class="message-preview" id="messagePreview">Digite seu nome acima para ver a mensagem...</div>
+        </div>
+
+        <button class="whatsapp-button" id="whatsappBtn" onclick="redirectToWhatsApp()" disabled>
+            <svg fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371 0-.57 0-.198 0-.52.149-.792.298-.272.15-1.177.575-1.157 1.401.02.827.872 1.635 1.005 1.742.134.106 2.34 3.581 5.687 5.029 3.348 1.447 3.348.968 3.956 1.91 3.348 1.447 3.348.968 3.956.906.6-.06 1.98-.606 2.261-1.192.282-.588.282-1.091.197-1.192-.084-.101-.315-.157-.524-.263z"/>
+            </svg>
+            Enviar mensagem no WhatsApp
+        </button>
+
+        <a href="index.html#planos" class="back-link">← Voltar ao site</a>
+    </div>
+
+    <script>
+        let clientName = '';
+        let planInfo = {
+            name: '🏋️ Treino',
+            period: 'Bimestral',
+            value: 'R$ 210,00',
+            type: 'treino'
+        };
+
+        // Função para selecionar plano manualmente
+        function selectPlan() {
+            const planSelect = document.getElementById('planSelect');
+            const selectedValue = planSelect.value;
+
+            if (!selectedValue) {
+                document.getElementById('planName').textContent = '-';
+                document.getElementById('planPeriod').textContent = '-';
+                document.getElementById('planValue').textContent = '-';
+                return;
+            }
+
+            const planDetails = {
+                'treino-bimestral': {
+                    name: '🏋️ Apenas Treino',
+                    period: 'Bimestral',
+                    value: 'R$ 210,00',
+                    type: 'treino'
+                },
+                'treino-quadrimestral': {
+                    name: '🏋️ Apenas Treino',
+                    period: 'Quadrimestral',
+                    value: 'R$ 370,00',
+                    type: 'treino'
+                },
+                'dieta-bimestral': {
+                    name: '🏋️ Treino + Dieta',
+                    period: 'Bimestral',
+                    value: 'R$ 310,00',
+                    type: 'dieta'
+                },
+                'dieta-quadrimestral': {
+                    name: '🏋️ Treino + Dieta',
+                    period: 'Quadrimestral',
+                    value: 'R$ 550,00',
+                    type: 'dieta'
+                }
+            };
+
+            planInfo = planDetails[selectedValue];
+            document.getElementById('planName').textContent = planInfo.name;
+            document.getElementById('planPeriod').textContent = planInfo.period;
+            document.getElementById('planValue').textContent = planInfo.value;
+            
+            updateMessage();
+        }
+
+        // Carregar dados da URL
+        function loadPlanDetails() {
+            const params = new URLSearchParams(window.location.search);
+            const plan = params.get('plan');
+            const period = params.get('period');
+
+            if (plan && period) {
+                // Se tiver parâmetros na URL, seleciona automaticamente
+                const planKey = `${plan}-${period.toLowerCase()}`;
+                document.getElementById('planSelect').value = planKey;
+                selectPlan();
+            } else {
+                // Se não tiver parâmetros, aguarda o usuário selecionar
+                const savedName = localStorage.getItem('clientName');
+                if (savedName) {
+                    document.getElementById('clientName').value = savedName;
+                    clientName = savedName;
+                }
+            }
+        }
+
+        // Atualizar mensagem em tempo real
+        function updateMessage() {
+            const nameInput = document.getElementById('clientName').value.trim();
+            clientName = nameInput;
+            const nameStatus = document.getElementById('nameStatus');
+            const whatsappBtn = document.getElementById('whatsappBtn');
+
+            if (nameInput.length > 0 && planInfo.name) {
+                // Salvar nome no localStorage
+                localStorage.setItem('clientName', nameInput);
+
+                nameStatus.textContent = `✅ Nome salvo: ${nameInput}`;
+                nameStatus.classList.add('complete');
+                whatsappBtn.disabled = false;
+
+                const message = `Olá pessoal! 👋\n\n*CONFIRMAÇÃO DE PAGAMENTO* ✅\n\n*Nome do Cliente:* ${nameInput}\n\n*Plano Contratado:*\n${planInfo.name}\n*Período:* ${planInfo.period}\n*Valor Pago:* ${planInfo.value}\n\n🔒 *Por favor, envie o comprovante de pagamento* (screenshot da confirmação do pagamento) para garantir que tudo foi processado corretamente.\n\nAguardando seu comprovante para iniciar o atendimento! 💪\n\nObrigado por escolher a Quintal Gym! 🏋️‍♂️`;
+                document.getElementById('messagePreview').textContent = message;
+            } else {
+                nameStatus.textContent = 'Preencha seu nome para continuar...';
+                nameStatus.classList.remove('complete');
+                whatsappBtn.disabled = true;
+                document.getElementById('messagePreview').textContent = 'Selecione seu plano e preencha seu nome acima para ver a mensagem...';
+            }
+        }
+
+        // Redirecionar para WhatsApp
+        function redirectToWhatsApp() {
+            if (clientName.trim().length === 0) {
+                alert('Por favor, preencha seu nome!');
+                return;
+            }
+
+            if (!planInfo.name || planInfo.name === '-') {
+                alert('Por favor, selecione seu plano!');
+                return;
+            }
+
+            const whatsappNumber = '5589944453108';
+            const message = `Olá pessoal! 👋\n\n*CONFIRMAÇÃO DE PAGAMENTO* ✅\n\n*Nome do Cliente:* ${clientName}\n\n*Plano Contratado:*\n${planInfo.name}\n*Período:* ${planInfo.period}\n*Valor Pago:* ${planInfo.value}\n\n🔒 *Por favor, envie o comprovante de pagamento* (screenshot da confirmação do pagamento) para garantir que tudo foi processado corretamente.\n\nAguardando seu comprovante para iniciar o atendimento! 💪\n\nObrigado por escolher a Quintal Gym! 🏋️‍♂️`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Inicializar
+        loadPlanDetails();
+    </script>
+</body>
+</html>

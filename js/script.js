@@ -1,5 +1,5 @@
 // ============================================
-// PROEXPERT - MAIN JAVASCRIPT FILE
+// QUINTAL GYM - MAIN JAVASCRIPT FILE
 // ============================================
 
 document.addEventListener('DOMContentLoaded', function() {
